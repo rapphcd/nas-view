@@ -7,7 +7,14 @@ import ThemeSwitcher from './theme-switcher';
   selector: 'dashboard',
   template: `
     <div>
-      <theme-switcher></theme-switcher>
+      <div class="w-full h-15 bg-secondary/10 flex justify-between items-center px-4">
+        <div class="flex flex-col justify-center items-center h-full">
+          <img src="favicon.ico" alt="" class="h-5" />
+          <h1>Nview</h1>
+        </div>
+        <theme-switcher></theme-switcher>
+      </div>
+
       <stats></stats>
     </div>
   `,

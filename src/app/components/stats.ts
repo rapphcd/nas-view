@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'stats',
   template: `
-    <div class="stats shadow">
+    <div class="stats shadow mt-5 ml-5">
       @for (stat of statsList; track stat.name) {
         <div class="stat">
           <div class="stat-title">{{ stat.name }}</div>
