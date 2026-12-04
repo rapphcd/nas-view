@@ -4,6 +4,7 @@ import ThemeSwitcher from './theme-switcher';
 import DashboardService from '../services/dashboard-service';
 import Services from './services';
 import Uptime from './uptime';
+import Sysinfos from './sysinfos';
 
 @Component({
   selector: 'dashboard',
@@ -36,11 +37,15 @@ import Uptime from './uptime';
         </div>
       </div>
 
-      <div class="flex justify-between p-4 gap-4">
-        <div class="flex flex-col gap-3">
-          <h2 class="card-title mb-1">Usages</h2>
-          <stats></stats>
-          <uptime></uptime>
+      <div class="flex flex-col gap-4 p-4">
+        <div class="flex justify-between gap-4">
+          <div class="flex flex-col gap-3">
+            <stats></stats>
+            <uptime></uptime>
+            <button class="btn btn-error">Reboot</button>
+          </div>
+
+          <sys-infos></sys-infos>
         </div>
 
         <div class="flex flex-col gap-3">
@@ -49,11 +54,9 @@ import Uptime from './uptime';
           <services></services>
         </div>
       </div>
-
-      <button class="btn btn-error">Reboot</button>
     </div>
   `,
-  imports: [Stats, ThemeSwitcher, Services, Uptime],
+  imports: [Stats, ThemeSwitcher, Services, Uptime, Stats, Sysinfos],
   styleUrl: '../app.css',
   providers: [DashboardService],
 })

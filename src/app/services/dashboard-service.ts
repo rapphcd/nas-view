@@ -51,19 +51,14 @@ export default class DashboardService {
 
   servicesList: { name: string; desc: string; logo: string }[] = [
     {
-      name: 'Test',
+      name: 'Vaultwarden',
       desc: '22',
       logo: 'https://www.lafibrenumerique5962.fr/wp-content/uploads/2024/06/Vaultwarden.jpg',
     },
     {
-      name: 'B',
+      name: 'PM2',
       desc: '67',
-      logo: 'https://www.lafibrenumerique5962.fr/wp-content/uploads/2024/06/Vaultwarden.jpg',
-    },
-    {
-      name: 'RRR',
-      desc: '9.999',
-      logo: 'https://www.lafibrenumerique5962.fr/wp-content/uploads/2024/06/Vaultwarden.jpg',
+      logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq9H-umRhCfty30wIo1tY5jYu4MBnw0KA9WXtCuxmtzIyOZJKXO0NbaSBE&s=10',
     },
   ];
 }

@@ -4,11 +4,11 @@ import DashboardService from '../services/dashboard-service';
 @Component({
   selector: 'services',
   template: `
-    <div class="flex flex-wrap gap-4">
+    <div class="flex flex-row gap-3 w-full">
       @for (service of servicesList(); track service.name) {
-        <div class="card bg-base-100 w-50 h-75 shadow-sm">
+        <div class="card bg-base-100 w-75 h-75 shadow-sm">
           <figure>
-            <img src="{{ service.logo }}" alt="Shoes" />
+            <img src="{{ service.logo }}" alt="{{ service.name }}" />
           </figure>
           <div class="card-body">
             <h2 class="card-title">{{service.name}}</h2>
