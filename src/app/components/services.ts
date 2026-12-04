@@ -6,7 +6,7 @@ import DashboardService from '../services/dashboard-service';
   template: `
     <div class="flex flex-wrap gap-4">
       @for (service of servicesList(); track service.name) {
-        <div class="card bg-base-100 w-50 shadow-sm">
+        <div class="card bg-base-100 w-50 h-75 shadow-sm">
           <figure>
             <img src="{{ service.logo }}" alt="Shoes" />
           </figure>

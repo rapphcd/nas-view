@@ -3,6 +3,7 @@ import Stats from './stats';
 import ThemeSwitcher from './theme-switcher';
 import DashboardService from '../services/dashboard-service';
 import Services from './services';
+import Uptime from './uptime';
 
 @Component({
   selector: 'dashboard',
@@ -26,25 +27,33 @@ import Services from './services';
             </div>
             NAS is {{ nasStatus() ? 'up' : 'down' }}
           </div>
-          <div class="flex flex-col justify-center items-center font-bold">
-            @for (date of date().split(', '); track date) {
+          <theme-switcher></theme-switcher>
+          <div class="flex flex-col justify-center items-end font-bold">
+            @for (date of date()().split(', '); track date) {
               <h2>{{ date }}</h2>
             }
           </div>
-          <theme-switcher></theme-switcher>
         </div>
       </div>
 
       <div class="flex justify-between p-4 gap-4">
-        <stats></stats>
+        <div class="flex flex-col gap-3">
+          <h2 class="card-title mb-1">Usages</h2>
+          <stats></stats>
+          <uptime></uptime>
+        </div>
 
-        <services></services>
+        <div class="flex flex-col gap-3">
+          <h2 class="card-title mb-1">Services</h2>
+
+          <services></services>
+        </div>
       </div>
 
       <button class="btn btn-error">Reboot</button>
     </div>
   `,
-  imports: [Stats, ThemeSwitcher, Services],
+  imports: [Stats, ThemeSwitcher, Services, Uptime],
   styleUrl: '../app.css',
   providers: [DashboardService],
 })
@@ -52,25 +61,5 @@ export default class Dashboard {
   private readonly dashService = inject(DashboardService);
   nasStatus = signal(this.dashService.status);
   nasName = signal(this.dashService.nasName);
-  date = signal(
-    new Date()
-      .toLocaleString()
-      .split(' ')
-      .filter((p, i) => i <= 1)
-      .join(' '),
-  );
-
-  constructor() {
-    const inter = setInterval(() => {
-      this.date.set(
-        new Date()
-          .toLocaleString()
-          .split(' ')
-          .filter((p, i) => i <= 1)
-          .join(' '),
-      );
-    }, 1000);
-
-    inject(DestroyRef).onDestroy(() => clearInterval(inter));
-  }
+  date = signal(this.dashService.date);
 }
