@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import DashboardService from '../services/dashboard-service';
 
 @Component({
   selector: 'stats',
   template: `
     <div class="stats shadow mt-5 ml-5">
-      @for (stat of statsList; track stat.name) {
+      @for (stat of statsList(); track stat.name) {
         <div class="stat">
           <div class="stat-title">{{ stat.name }}</div>
           <div class="stat-value">{{ stat.value}}</div>
@@ -16,21 +17,6 @@ import { Component } from '@angular/core';
   styleUrl: '../app.css',
 })
 export default class Stats {
-  private readonly statsList: { name: string; value: number, subtext: string }[] = [
-    {
-      name: 'Test',
-      value: 244,
-      subtext: "Mo"
-    },
-    {
-      name: 'B',
-      value: 67,
-      subtext: "sub"
-    },
-    {
-      name: 'RRR',
-      value: 9.999,
-      subtext: "dhkjfnsj"
-    },
-  ];
+  dashService = inject(DashboardService)
+  statsList = signal(this.dashService.statsList)
 }
