@@ -4,7 +4,7 @@ import DashboardService from '../services/dashboard-service';
 @Component({
   selector: 'stats',
   template: `
-    <div class="card bg-base-100 w-96 shadow-sm mt-5 ml-5">
+    <div class="card bg-base-100 w-96 shadow-sm">
       <div class="card-body">
         <h2 class="card-title">Metrics & Usage</h2>
         <div class="flex flex-col gap-4">

@@ -2,12 +2,13 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import Stats from './stats';
 import ThemeSwitcher from './theme-switcher';
 import DashboardService from '../services/dashboard-service';
+import Services from './services';
 
 @Component({
   selector: 'dashboard',
   template: `
-    <div>
-      <div class="w-full h-18 bg-secondary/10 flex justify-between items-center px-4">
+    <div class="h-screen w-full bg-base-200">
+      <div class="w-full h-18 bg-base-100 flex justify-between items-center px-4 shadow">
         <div class="flex justify-center items-center gap-2 h-full">
           <img src="favicon.ico" alt="" class="h-5" />
           <h1>
@@ -34,12 +35,16 @@ import DashboardService from '../services/dashboard-service';
         </div>
       </div>
 
-      <stats></stats>
+      <div class="flex justify-between p-4 gap-4">
+        <stats></stats>
+
+        <services></services>
+      </div>
 
       <button class="btn btn-error">Reboot</button>
     </div>
   `,
-  imports: [Stats, ThemeSwitcher],
+  imports: [Stats, ThemeSwitcher, Services],
   styleUrl: '../app.css',
   providers: [DashboardService],
 })

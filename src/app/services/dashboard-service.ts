@@ -23,4 +23,22 @@ export default class DashboardService {
       subtext: 'dhkjfnsj',
     },
   ];
+
+  servicesList: { name: string; desc: string; logo: string }[] = [
+    {
+      name: 'Test',
+      desc: '22',
+      logo: 'favicon.ico',
+    },
+    {
+      name: 'B',
+      desc: '67',
+      logo: 'favicon.ico',
+    },
+    {
+      name: 'RRR',
+      desc: '9.999',
+      logo: 'favicon.ico',
+    },
+  ];
 }
