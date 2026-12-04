@@ -39,16 +39,16 @@ import Chart from './chart';
       </div>
 
       <div class="flex flex-col gap-4 p-4">
-        <div class="grid grid-cols-3 w-full h-full gap-4">
+        <div class="flex w-full h-full gap-4">
           <div class="flex flex-col gap-3 h-full">
             <stats></stats>
             <uptime></uptime>
             <button class="btn btn-error">Reboot</button>
           </div>
 
-          <chart></chart>
+          <chart class="grow"></chart>
 
-          <sys-infos></sys-infos>
+          <sys-infos />
         </div>
 
         <div class="flex flex-col gap-3">

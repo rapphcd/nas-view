@@ -8,7 +8,7 @@ import themeOrder from 'daisyui/functions/themeOrder';
 @Component({
   selector: 'chart',
   template: `
-    <div class="card card-border bg-base-100 w-full h-full">
+    <div class="card card-border bg-base-100 min-w-full h-full">
       <div class="card-body">
         <h2 class="card-title">Temerature chart</h2>
         <div class="overflow-x-auto h-full">

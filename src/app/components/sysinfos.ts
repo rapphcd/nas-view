@@ -4,44 +4,34 @@ import DashboardService from '../services/dashboard-service';
 @Component({
   selector: 'sys-infos',
   template: `
-    <div class="card card-border bg-base-100 w-full h-full">
+    <div class="card card-border bg-base-100 w-70 h-full">
       <div class="card-body">
         <h2 class="card-title">System infos</h2>
-        <div class="overflow-x-auto">
-          <table class="table">
-            <!-- head -->
-            <thead>
-              <tr>
-                <th></th>
-                <th>Name</th>
-                <th>Spec 1</th>
-                <th>Spec 2</th>
-              </tr>
-            </thead>
-            <tbody>
-              <!-- row 1 -->
-              <tr>
-                <th>CPU</th>
-                <td>Intel ...</td>
-                <td>4 cores</td>
-                <td>3.40GHz</td>
-              </tr>
-              <!-- row 2 -->
-              <tr>
-                <th>RAM</th>
-                <td>Crucial ...</td>
-                <td>8gb</td>
-                <td>3.200Mhz</td>
-              </tr>
-              <!-- row 3 -->
-              <tr>
-                <th>Storage</th>
-                <td>Kingston</td>
-                <td>2Tb</td>
-                <td>SSD</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="overflow-x-auto h-full flex flex-col justify-between">
+          <div class="list-row w-full flex justify-between items-center">
+            <div class="text-xs uppercase font-semibold opacity-60">OS</div>
+            <div>Ubuntu Server</div>
+          </div>
+
+          <div class="list-row w-full flex justify-between items-center">
+            <div class="text-xs uppercase font-semibold opacity-60">CPU</div>
+            <div>Intel .... .....</div>
+          </div>
+
+          <div class="list-row w-full flex justify-between items-center">
+            <div class="text-xs uppercase font-semibold opacity-60">RAM</div>
+            <div>Crucial .... .....</div>
+          </div>
+
+          <div class="list-row w-full flex justify-between items-center">
+            <div class="text-xs uppercase font-semibold opacity-60">Disk</div>
+            <div>2TB SSD</div>
+          </div>
+
+          <div class="list-row w-full flex justify-between items-center">
+            <div class="text-xs uppercase font-semibold opacity-60">IP</div>
+            <div>192.168.1.5</div>
+          </div>
         </div>
       </div>
     </div>

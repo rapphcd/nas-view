@@ -58,12 +58,17 @@ export default class DashboardService {
       value: 56,
       subtext: '°C',
     },
+    {
+      name: 'Storage',
+      value: 34,
+      subtext: '%',
+    },
   ];
 
   servicesList: Service[] = [
     {
       name: 'Vaultwarden',
-      description: '22',
+      description: 'Password manager',
       img: 'https://www.lafibrenumerique5962.fr/wp-content/uploads/2024/06/Vaultwarden.jpg',
       status: 'online',
       uptime: 2000,
@@ -73,7 +78,7 @@ export default class DashboardService {
     },
     {
       name: 'PM2',
-      description: '67',
+      description: 'Process manager',
       img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq9H-umRhCfty30wIo1tY5jYu4MBnw0KA9WXtCuxmtzIyOZJKXO0NbaSBE&s=10',
       status: 'online',
       uptime: 20000,

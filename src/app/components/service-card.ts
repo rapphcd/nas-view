@@ -24,7 +24,7 @@ import { formatUptime } from '../utils/uptime.js';
           <div class="badge badge-soft badge-success">Up</div>
         </div>
         <div class="divider"></div>
-        <div class="grid grid-cols-2">
+        <div class="grid grid-cols-2 gap-4">
           @for (val of infos(); track val.name) {
             <div>
               <div class="stat-value flex justify-start items-center gap-2">
