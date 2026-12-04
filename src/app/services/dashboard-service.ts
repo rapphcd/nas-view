@@ -1,5 +1,16 @@
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 
+export interface Service {
+  name: string;
+  img: string;
+  description: string;
+  status: 'online' | 'offline' | 'degraded' | 'unknown';
+  uptime: number | null;
+  cpu: number | null;
+  memory: number | null;
+  version?: string;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -49,16 +60,26 @@ export default class DashboardService {
     },
   ];
 
-  servicesList: { name: string; desc: string; logo: string }[] = [
+  servicesList: Service[] = [
     {
       name: 'Vaultwarden',
-      desc: '22',
-      logo: 'https://www.lafibrenumerique5962.fr/wp-content/uploads/2024/06/Vaultwarden.jpg',
+      description: '22',
+      img: 'https://www.lafibrenumerique5962.fr/wp-content/uploads/2024/06/Vaultwarden.jpg',
+      status: 'online',
+      uptime: 2000,
+      cpu: 1.2,
+      memory: 200,
+      version: '1.2.3',
     },
     {
       name: 'PM2',
-      desc: '67',
-      logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq9H-umRhCfty30wIo1tY5jYu4MBnw0KA9WXtCuxmtzIyOZJKXO0NbaSBE&s=10',
+      description: '67',
+      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq9H-umRhCfty30wIo1tY5jYu4MBnw0KA9WXtCuxmtzIyOZJKXO0NbaSBE&s=10',
+      status: 'online',
+      uptime: 20000,
+      cpu: 2.6,
+      memory: 450,
+      version: '1.2.3',
     },
   ];
 }

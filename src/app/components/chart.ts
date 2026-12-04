@@ -3,6 +3,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
+import themeOrder from 'daisyui/functions/themeOrder';
 
 @Component({
   selector: 'chart',
@@ -24,6 +25,9 @@ import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
 })
 export default class Chart {
   dashService = inject(DashboardService);
+  activeTheme =
+    document.documentElement.getAttribute('data-theme') ||
+    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   generateRandomData = () => {
     var y = 1000,
       dps = [];
@@ -35,11 +39,10 @@ export default class Chart {
   };
   chartOptions = {
     zoomEnabled: true,
-    exportEnabled: true,
-    theme: 'light2',
+    theme: this.activeTheme == "dark" ? "dark2" : "light2",
     data: [
       {
-        type: 'line',
+        type: 'area',
         dataPoints: this.generateRandomData(),
       },
     ],

@@ -4,7 +4,7 @@ import DashboardService from '../services/dashboard-service';
 @Component({
   selector: 'sys-infos',
   template: `
-    <div class="card card-border bg-base-100 w-full">
+    <div class="card card-border bg-base-100 w-full h-full">
       <div class="card-body">
         <h2 class="card-title">System infos</h2>
         <div class="overflow-x-auto">
@@ -14,31 +14,31 @@ import DashboardService from '../services/dashboard-service';
               <tr>
                 <th></th>
                 <th>Name</th>
-                <th>Job</th>
-                <th>Favorite Color</th>
+                <th>Spec 1</th>
+                <th>Spec 2</th>
               </tr>
             </thead>
             <tbody>
               <!-- row 1 -->
               <tr>
-                <th>1</th>
-                <td>Cy Ganderton</td>
-                <td>Quality Control Specialist</td>
-                <td>Blue</td>
+                <th>CPU</th>
+                <td>Intel ...</td>
+                <td>4 cores</td>
+                <td>3.40GHz</td>
               </tr>
               <!-- row 2 -->
               <tr>
-                <th>2</th>
-                <td>Hart Hagerty</td>
-                <td>Desktop Support Technician</td>
-                <td>Purple</td>
+                <th>RAM</th>
+                <td>Crucial ...</td>
+                <td>8gb</td>
+                <td>3.200Mhz</td>
               </tr>
               <!-- row 3 -->
               <tr>
-                <th>3</th>
-                <td>Brice Swyre</td>
-                <td>Tax Accountant</td>
-                <td>Red</td>
+                <th>Storage</th>
+                <td>Kingston</td>
+                <td>2Tb</td>
+                <td>SSD</td>
               </tr>
             </tbody>
           </table>
