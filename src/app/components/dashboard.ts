@@ -7,35 +7,36 @@ import DashboardService from '../services/dashboard-service';
   selector: 'dashboard',
   template: `
     <div>
-      <div class="w-full h-15 bg-secondary/10 flex justify-between items-center px-4">
-        <div class="flex flex-col justify-center items-center h-full">
+      <div class="w-full h-18 bg-secondary/10 flex justify-between items-center px-4">
+        <div class="flex justify-center items-center gap-2 h-full">
           <img src="favicon.ico" alt="" class="h-5" />
-          <h1>Nview</h1>
+          <h1>
+            Nview: <strong>{{ nasName()() }}</strong>
+          </h1>
         </div>
 
         <div class="flex gap-5 items-center">
+          <div>
+            <div class="inline-grid *:[grid-area:1/1]">
+              <div
+                class="status {{ nasStatus() ? 'status-success' : 'status-error' }} animate-ping"
+              ></div>
+              <div class="status {{ nasStatus() ? 'status-success' : 'status-error' }}"></div>
+            </div>
+            NAS is {{ nasStatus() ? 'up' : 'down' }}
+          </div>
           <div class="flex flex-col justify-center items-center font-bold">
             @for (date of date().split(', '); track date) {
               <h2>{{ date }}</h2>
             }
           </div>
-          <div>
-            <div class="inline-grid *:[grid-area:1/1]">
-              <div
-                class="status {{nasStatus() ? 'status-success' : 'status-error'}} animate-ping"
-              ></div>
-              <div class="status {{nasStatus() ? 'status-success' : 'status-error'}}"></div>
-            </div>
-            NAS is {{ nasStatus() ? "up" : "down" }}
-          </div>
+          <theme-switcher></theme-switcher>
         </div>
-
-        <theme-switcher></theme-switcher>
       </div>
 
       <stats></stats>
 
-      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-error">Reboot</button>
     </div>
   `,
   imports: [Stats, ThemeSwitcher],
@@ -45,6 +46,7 @@ import DashboardService from '../services/dashboard-service';
 export default class Dashboard {
   private readonly dashService = inject(DashboardService);
   nasStatus = signal(this.dashService.status);
+  nasName = signal(this.dashService.nasName);
   date = signal(
     new Date()
       .toLocaleString()

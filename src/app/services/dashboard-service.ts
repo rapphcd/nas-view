@@ -5,6 +5,7 @@ import { Injectable, signal } from '@angular/core';
 })
 export default class DashboardService {
   status = signal(true);
+  nasName = signal('My NAS');
   statsList: { name: string; value: number; subtext: string }[] = [
     {
       name: 'Test',
