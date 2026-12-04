@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
-import Sidebar from './sidebar';
 import Stats from './stats';
 import ThemeSwitcher from './theme-switcher';
+import DashboardService from '../services/dashboard-service';
 
 @Component({
   selector: 'dashboard',
@@ -12,21 +12,39 @@ import ThemeSwitcher from './theme-switcher';
           <img src="favicon.ico" alt="" class="h-5" />
           <h1>Nview</h1>
         </div>
-        <div class="flex flex-col justify-center items-center font-bold">
-          @for (date of date().split(', '); track date) {
-            <h2>{{date}}</h2>
-          }
+
+        <div class="flex gap-5 items-center">
+          <div class="flex flex-col justify-center items-center font-bold">
+            @for (date of date().split(', '); track date) {
+              <h2>{{ date }}</h2>
+            }
+          </div>
+          <div>
+            <div class="inline-grid *:[grid-area:1/1]">
+              <div
+                class="status {{nasStatus() ? 'status-success' : 'status-error'}} animate-ping"
+              ></div>
+              <div class="status {{nasStatus() ? 'status-success' : 'status-error'}}"></div>
+            </div>
+            NAS is {{ nasStatus() ? "up" : "down" }}
+          </div>
         </div>
+
         <theme-switcher></theme-switcher>
       </div>
 
       <stats></stats>
+
+      <button class="btn btn-primary">Primary</button>
     </div>
   `,
   imports: [Stats, ThemeSwitcher],
   styleUrl: '../app.css',
+  providers: [DashboardService],
 })
 export default class Dashboard {
+  private readonly dashService = inject(DashboardService);
+  nasStatus = signal(this.dashService.status);
   date = signal(
     new Date()
       .toLocaleString()
