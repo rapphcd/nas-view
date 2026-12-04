@@ -1,10 +1,11 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import Stats from './stats';
 import ThemeSwitcher from './theme-switcher';
 import DashboardService from '../services/dashboard-service';
 import Services from './services';
 import Uptime from './uptime';
 import Sysinfos from './sysinfos';
+import Chart from './chart';
 
 @Component({
   selector: 'dashboard',
@@ -38,12 +39,14 @@ import Sysinfos from './sysinfos';
       </div>
 
       <div class="flex flex-col gap-4 p-4">
-        <div class="flex justify-between gap-4">
-          <div class="flex flex-col gap-3">
+        <div class="grid grid-cols-3 w-full h-full gap-4">
+          <div class="flex flex-col gap-3 h-full">
             <stats></stats>
             <uptime></uptime>
             <button class="btn btn-error">Reboot</button>
           </div>
+
+          <chart></chart>
 
           <sys-infos></sys-infos>
         </div>
@@ -56,7 +59,7 @@ import Sysinfos from './sysinfos';
       </div>
     </div>
   `,
-  imports: [Stats, ThemeSwitcher, Services, Uptime, Stats, Sysinfos],
+  imports: [Stats, ThemeSwitcher, Services, Uptime, Stats, Sysinfos, Chart],
   styleUrl: '../app.css',
   providers: [DashboardService],
 })

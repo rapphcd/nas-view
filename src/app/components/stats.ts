@@ -4,7 +4,7 @@ import DashboardService from '../services/dashboard-service';
 @Component({
   selector: 'stats',
   template: `
-    <div class="stats shadow bg-base-100 w-full">
+    <div class="stats shadow bg-base-100 w-full h-full">
       @for (stat of statsList(); track stat.name) {
         <div class="stat">
           <div class="stat-title">{{ stat.name }}</div>

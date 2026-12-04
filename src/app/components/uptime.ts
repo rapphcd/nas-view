@@ -5,7 +5,7 @@ import { formatUptime } from '../utils/uptime.js';
 @Component({
   selector: 'uptime',
   template: `
-    <div class="stats shadow bg-base-100 w-full">
+    <div class="stats shadow bg-base-100 w-full h-full">
       @for (met of formatUptime(uptime()()); track met.met) {
         <div class="stat">
           <div class="stat-value">{{ met.val }}</div>

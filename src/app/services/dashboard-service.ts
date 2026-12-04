@@ -33,19 +33,19 @@ export default class DashboardService {
 
   statsList: { name: string; value: number; subtext: string }[] = [
     {
-      name: 'Test',
-      value: 22,
-      subtext: 'Mo',
+      name: 'Memory',
+      value: 6,
+      subtext: 'Gigabytes',
     },
     {
-      name: 'B',
+      name: 'CPU',
       value: 67,
-      subtext: 'sub',
+      subtext: '%',
     },
     {
-      name: 'RRR',
-      value: 9.999,
-      subtext: 'dhkjfnsj',
+      name: 'Temp',
+      value: 56,
+      subtext: '°C',
     },
   ];
 
