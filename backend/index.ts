@@ -1,6 +1,10 @@
 import express, { type Express, type Request, type Response } from 'express';
 import cors from "cors";
 import si from "systeminformation"
+import { readFileSync } from 'node:fs';
+const { version: pm2Version } = JSON.parse(
+  readFileSync(new URL('./node_modules/pm2/package.json', import.meta.url), 'utf8'),
+);
 
 const app: Express = express();
 
@@ -64,6 +68,19 @@ app.get('/resources', async (req: Request, res: Response) => {
       subtext: '%',
     }
   ]);
+});
+
+app.get('/services', async (req: Request, res: Response) => {
+  res.json({
+    pm2: {
+      version: pm2Version,
+      status: pm2Version ? "online" : "offline"
+    },
+    vaultwarden: {
+      version: "1.0.0",
+      status: "offline"
+    }
+  });
 });
 
 

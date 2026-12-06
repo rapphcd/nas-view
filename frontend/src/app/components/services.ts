@@ -6,7 +6,7 @@ import ServiceCard from './service-card';
   selector: 'services',
   template: `
     <div class="flex flex-row gap-3 w-full">
-      @for (service of servicesList(); track service.name) {
+      @for (service of servicesList()(); track service.name) {
         <service-card [service]="service"/>
       }
     </div>

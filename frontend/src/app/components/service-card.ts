@@ -1,4 +1,4 @@
-import { Component, computed, input, signal } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { Service } from '../services/dashboard-service';
 import { formatUptime } from '../utils/uptime.js';
 
@@ -40,7 +40,7 @@ import { formatUptime } from '../utils/uptime.js';
         <div class="stat-desc">uptime</div>
         <div class="stat-value">
           {{
-            formatUptime(service().uptime || 0)
+            formatUptime(service().stats.uptime || 0)
               .map((u) => u.val)
               .join(':')
           }}
@@ -55,9 +55,9 @@ export default class ServiceCard {
   infos = computed(() => {
     const s = this.service();
     return [
-      { name: 'cpu', val: s.cpu?.toString() || '0', unit: '%' },
-      { name: 'memory', val: s.memory?.toString() || '0', unit: 'Mo' },
-      { name: 'version', val: s.version || '', unit: '' },
+      { name: 'cpu', val: s.stats.cpu?.toString() || '0', unit: '%' },
+      { name: 'memory', val: s.stats.cpu?.toString() || '0', unit: 'Mo' },
+      { name: 'version', val: s.stats.version || '', unit: '' },
     ];
   });
 }
