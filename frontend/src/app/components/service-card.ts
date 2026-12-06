@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, DestroyRef, inject, input, signal } from '@angular/core';
 import { Service } from '../services/dashboard-service';
 import { formatUptime } from '../utils/uptime.js';
 
@@ -40,7 +40,7 @@ import { formatUptime } from '../utils/uptime.js';
         <div class="stat-desc">uptime</div>
         <div class="stat-value">
           {{
-            formatUptime(service().stats.uptime || 0)
+            formatUptime(uptime())
               .map((u) => u.val)
               .join(':')
           }}
@@ -51,6 +51,8 @@ import { formatUptime } from '../utils/uptime.js';
 })
 export default class ServiceCard {
   service = input.required<Service>();
+  uptime = signal(0);
+  inter = signal<NodeJS.Timeout | null>(null);
   protected readonly formatUptime = formatUptime;
   infos = computed(() => {
     const s = this.service();
@@ -60,4 +62,21 @@ export default class ServiceCard {
       { name: 'version', val: s.stats.version || '', unit: '' },
     ];
   });
+
+  ngOnInit() {
+    this.uptime.set(this.service().stats.uptime || 0);
+
+    this.inter.set(
+      setInterval(() => {
+        this.uptime.update((p) => p + 1);
+      }, 1000),
+    );
+
+    inject(DestroyRef).onDestroy(() => {
+      const interval = this.inter();
+      if(interval != null){
+        clearInterval(interval);
+      }
+    });
+  }
 }

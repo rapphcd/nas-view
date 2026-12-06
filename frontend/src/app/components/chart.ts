@@ -10,7 +10,7 @@ import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
     <div class="card card-border bg-base-100 min-w-full h-full">
       <div class="card-body">
         <h2 class="card-title">Temperature chart</h2>
-        <div class="overflow-x-auto h-50">
+        <div class="overflow-x-auto h-full overflow-visible">
           <canvasjs-chart
             [options]="chartOptions()"
             [styles]="{ width: '100%', height: '100%', overflow: 'visible' }"
