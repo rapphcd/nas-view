@@ -5,9 +5,9 @@ import ServiceCard from './service-card';
 @Component({
   selector: 'services',
   template: `
-    <div class="flex flex-row gap-3 w-full">
+    <div class="flex flex-row flex-wrap gap-3 w-full">
       @for (service of servicesList()(); track service.name) {
-        <service-card [service]="service"/>
+        <service-card [service]="service" />
       }
     </div>
   `,

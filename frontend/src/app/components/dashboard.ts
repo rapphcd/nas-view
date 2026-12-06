@@ -15,7 +15,7 @@ import Chart from './chart';
         <div class="flex justify-center items-center gap-2 h-full">
           <img src="favicon.ico" alt="" class="h-5" />
           <h1>
-            Nview: <strong>{{ nasName()() }}</strong>
+            NAS-view: <strong>{{ nasName()() }}</strong>
           </h1>
         </div>
 
@@ -40,10 +40,9 @@ import Chart from './chart';
 
       <div class="flex flex-col gap-4 p-4">
         <div class="flex w-full h-full gap-4">
-          <div class="flex flex-col gap-3 h-full">
+          <div class="flex flex-col gap-3 h-90">
             <stats></stats>
             <uptime></uptime>
-            <button class="btn btn-error">Reboot</button>
           </div>
 
           <chart class="grow"></chart>
