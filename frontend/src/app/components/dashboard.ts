@@ -13,7 +13,7 @@ import Chart from './chart';
     <div class="h-screen w-full bg-base-200">
       <div class="w-full h-18 bg-base-100 flex justify-between items-center px-4 shadow">
         <div class="flex justify-center items-center gap-2 h-full">
-          <img src="favicon.ico" alt="" class="h-5" />
+          <img src="nasview.webp" alt="" class="h-15" />
           <h1>
             NAS-view: <strong>{{ nasName()() }}</strong>
           </h1>
