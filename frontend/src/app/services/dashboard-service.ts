@@ -169,7 +169,6 @@ export default class DashboardService {
         }
 
         this.servicesList.set(newServ);
-        this.uptime.set(parseInt(data as string));
       },
       error: (err) => console.error(err),
     });
