@@ -1,7 +1,7 @@
 import express, {type Express, type Request, type Response} from 'express';
 import cors from "cors";
 import si from "systeminformation"
-import {readFileSync} from 'node:fs';
+import { getDockerServices, getPm2Services } from "./src/services.ts"
 
 const app: Express = express();
 
@@ -67,19 +67,9 @@ app.get('/resources', async (req: Request, res: Response) => {
 });
 
 app.get('/services', async (req: Request, res: Response) => {
-    const {version: pm2Version} = JSON.parse(
-            readFileSync(new URL('./node_modules/pm2/package.json', import.meta.url), 'utf8'),
-    );
-    res.json({
-        pm2: {
-            version: pm2Version,
-            status: pm2Version ? "online" : "offline"
-        },
-        vaultwarden: {
-            version: "1.0.0",
-            status: "offline"
-        }
-    });
+    const results = await Promise.allSettled([getPm2Services(), getDockerServices()]);
+    const services = results.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+    res.json(services);
 });
 
 app.get('/temp', async (req: Request, res: Response) => {

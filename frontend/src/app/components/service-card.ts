@@ -8,18 +8,11 @@ import { formatUptime } from '../utils/uptime.js';
     <div class="card bg-base-100 w-100 shadow-sm">
       <div class="card-body ">
         <div class="flex justify-between items-center">
-          <div class="flex justify-start items-center gap-2">
-            <div class="avatar">
-              <div class="mask mask-squircle w-15">
-                <img src="{{ service().img }}" alt="{{ service().name }}" />
-              </div>
-            </div>
-            <div>
-              <h2 class="card-title">{{ service().name }}</h2>
-              <p>
-                {{ service().description }}
-              </p>
-            </div>
+          <div>
+            <h2 class="card-title">{{ service().name }}</h2>
+            <p>
+              {{ service().source }}
+            </p>
           </div>
           <div class="badge badge-soft badge-success">Up</div>
         </div>
@@ -56,16 +49,19 @@ export default class ServiceCard {
   protected readonly formatUptime = formatUptime;
   infos = computed(() => {
     const s = this.service();
+    console.log(s);
     return [
-      { name: 'cpu', val: s.stats.cpu?.toString() || '0', unit: '%' },
-      { name: 'memory', val: s.stats.cpu?.toString() || '0', unit: 'Mo' },
-      { name: 'version', val: s.stats.version || '', unit: '' },
+      { name: 'cpu', val: s.cpu.toString() || '0', unit: '%' },
+      { name: 'memory', val: s.memory.toString() || '0', unit: 'Mo' },
+      { name: 'version', val: s?.version?.toString() || "N/A" || '', unit: '' },
     ];
   });
 
   ngOnInit() {
-    this.uptime.set(this.service().stats.uptime || 0);
+    this.uptime.set(this.service().uptime || 0);
+  }
 
+  constructor() {
     this.inter.set(
       setInterval(() => {
         this.uptime.update((p) => p + 1);
@@ -74,7 +70,7 @@ export default class ServiceCard {
 
     inject(DestroyRef).onDestroy(() => {
       const interval = this.inter();
-      if(interval != null){
+      if (interval != null) {
         clearInterval(interval);
       }
     });

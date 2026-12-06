@@ -11,25 +11,14 @@ type SysInfo = {
 
 type StatsList = { name: string; value: number; subtext: string }[]
 
-type ApiService = Record<
-  'vaultwarden' | 'pm2',
-  {
-    version: string;
-    status: 'online' | 'offline' | 'degraded' | 'unknown';
-  }
->;
-
 export interface Service {
   name: string;
-  img: string;
-  description: string;
-  stats: {
-    status: 'online' | 'offline' | 'degraded' | 'unknown';
-    uptime: number | null;
-    cpu: number | null;
-    memory: number | null;
-    version?: string;
-  };
+  source: 'pm2' | 'docker';
+  status: string;
+  cpu: number;
+  memory: number;
+  version?: string;
+  uptime: number;
 }
 
 @Injectable({
@@ -79,32 +68,7 @@ export default class DashboardService {
     },
   ]);
 
-  servicesList = signal<Service[]>([
-    {
-      name: 'Vaultwarden',
-      description: 'Password manager',
-      img: 'https://www.lafibrenumerique5962.fr/wp-content/uploads/2024/06/Vaultwarden.jpg',
-      stats: {
-        status: 'online',
-        uptime: 2000,
-        cpu: 1.2,
-        memory: 200,
-        version: '1.2.3',
-      },
-    },
-    {
-      name: 'PM2',
-      description: 'Process manager',
-      img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq9H-umRhCfty30wIo1tY5jYu4MBnw0KA9WXtCuxmtzIyOZJKXO0NbaSBE&s=10',
-      stats: {
-        status: 'online',
-        uptime: 20000,
-        cpu: 2.6,
-        memory: 450,
-        version: '1.2.3',
-      },
-    },
-  ]);
+  servicesList = signal<Service[]>([]);
 
   tempHistory = signal<number[]>([0, 0, 0 ]);
 
@@ -157,28 +121,7 @@ export default class DashboardService {
 
     this.httpClient.get('http://localhost:8080/services').subscribe({
       next: (data) => {
-        const apiServ = data as ApiService
-        let newServ = this.servicesList();
-
-        for(const key of (Object.keys(apiServ) as (keyof typeof apiServ)[])){
-          const apiS = apiServ[key];
-          const serv = newServ.find((s) => s.name.toLowerCase() == key);
-          if(!serv) return;
-          newServ = [
-            ...newServ.filter((s) => s.name.toLowerCase() != key),
-            {
-              ...serv,
-              stats: {
-                ...apiS,
-                uptime: 200,
-                cpu: 58,
-                memory: 400,
-              },
-            },
-          ];
-        }
-
-        this.servicesList.set(newServ);
+        this.servicesList.set(data as (Service[]));
       },
       error: (err) => console.error(err),
     });
