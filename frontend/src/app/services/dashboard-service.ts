@@ -102,6 +102,13 @@ export default class DashboardService {
       error: (err) => console.error(err),
     });
 
+    this.httpClient.get('http://localhost:8080/uptime').subscribe({
+      next: (data) => {
+        this.uptime.set(parseInt(data as string));
+      },
+      error: (err) => console.error(err),
+    });
+
     inject(DestroyRef).onDestroy(() => clearInterval(inter));
   }
 
