@@ -30,6 +30,39 @@ app.get('/system', async (req: Request, res: Response) => {
   });
 });
 
+app.get('/resources', async (req: Request, res: Response) => {
+  const osInfo = await si.osInfo();
+  const cpu = await si.currentLoad();
+  const temp = await si.cpuTemperature();
+  const memory = await si.mem();
+  const disks = await si.fsSize();
+
+  res.json([
+    {
+      name: 'Memory',
+      value: Math.floor(memory.available / 10000000) / 100,
+      subtext: 'Gigabytes',
+    },
+    {
+      name: 'CPU',
+      value: Math.floor(cpu.currentLoad * 10) / 10,
+      subtext: '%',
+    },
+    {
+      name: 'Temp',
+      value: temp.main || "N/A",
+      subtext: '°C',
+    },
+    {
+      name: 'Storage',
+      value: disks[0].use,
+      subtext: '%',
+    }
+  ]);
+});
+
+
+
 app.listen(8080, () => {
   console.log(`Example app listening on port ${8080}`)
 })

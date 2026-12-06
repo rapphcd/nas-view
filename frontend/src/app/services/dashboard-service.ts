@@ -9,6 +9,8 @@ type SysInfo = {
   ips: string[]
 }
 
+type StatsList = { name: string; value: number; subtext: string }[]
+
 export interface Service {
   name: string;
   img: string;
@@ -37,44 +39,14 @@ export default class DashboardService {
   httpClient = inject(HttpClient);
 
   systemInfos = signal<SysInfo>({
-    os: "",
-    cpu: "",
-    mem: "",
+    os: '',
+    cpu: '',
+    mem: '',
     disks: [],
-    ips: []
-  })
+    ips: [],
+  });
 
-  constructor() {
-    const inter = setInterval(() => {
-      this.date.set(
-        new Date()
-          .toLocaleString()
-          .split(' ')
-          .filter((p, i) => i <= 1)
-          .join(' '),
-      );
-
-      this.uptime.update((p) => p + 1);
-    }, 1000);
-
-    this.httpClient.get('http://localhost:8080/name').subscribe({
-      next: (data) => this.nasName.set(data.toString()),
-      error: (err) => console.error(err),
-    });
-
-    this.httpClient.get('http://localhost:8080/system').subscribe({
-      next: (data) => {
-        this.systemInfos.set(data as SysInfo);
-
-        console.log(this.systemInfos());
-      },
-      error: (err) => console.error(err),
-    });
-
-    inject(DestroyRef).onDestroy(() => clearInterval(inter));
-  }
-
-  statsList: { name: string; value: number; subtext: string }[] = [
+  statsList = signal<StatsList>([
     {
       name: 'Memory',
       value: 6,
@@ -95,7 +67,43 @@ export default class DashboardService {
       value: 34,
       subtext: '%',
     },
-  ];
+  ]);
+
+  constructor() {
+    const inter = setInterval(() => {
+      this.date.set(
+        new Date()
+          .toLocaleString()
+          .split(' ')
+          .filter((p, i) => i <= 1)
+          .join(' '),
+      );
+
+      this.uptime.update((p) => p + 1);
+
+      this.httpClient.get('http://localhost:8080/resources').subscribe({
+        next: (data) => {
+          this.statsList.set(data as StatsList);
+        },
+        error: (err) => console.error(err),
+      });
+
+    }, 1000);
+
+    this.httpClient.get('http://localhost:8080/name').subscribe({
+      next: (data) => this.nasName.set(data.toString()),
+      error: (err) => console.error(err),
+    });
+
+    this.httpClient.get('http://localhost:8080/system').subscribe({
+      next: (data) => {
+        this.systemInfos.set(data as SysInfo);
+      },
+      error: (err) => console.error(err),
+    });
+
+    inject(DestroyRef).onDestroy(() => clearInterval(inter));
+  }
 
   servicesList: Service[] = [
     {
