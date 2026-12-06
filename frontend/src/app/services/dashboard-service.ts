@@ -106,6 +106,8 @@ export default class DashboardService {
     },
   ]);
 
+  tempHistory = signal<number[]>([0, 0, 0 ]);
+
   constructor() {
     const inter = setInterval(() => {
       this.date.set(
@@ -124,6 +126,14 @@ export default class DashboardService {
         },
         error: (err) => console.error(err),
       });
+
+      this.httpClient.get('http://localhost:8080/temp').subscribe({
+        next: (data) => {
+          this.tempHistory.update((p) => [...p.slice(-61), data as number]);
+        },
+        error: (err) => console.error(err),
+      });
+
     }, 1000);
 
     this.httpClient.get('http://localhost:8080/name').subscribe({

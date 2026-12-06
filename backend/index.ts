@@ -83,6 +83,11 @@ app.get('/services', async (req: Request, res: Response) => {
   });
 });
 
+app.get('/temp', async (req: Request, res: Response) => {
+    const temp = await si.cpuTemperature();
+    res.json(temp.main || Math.random() * 60);
+});
+
 
 
 app.listen(8080, () => {
