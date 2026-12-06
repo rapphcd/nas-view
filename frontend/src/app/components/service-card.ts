@@ -8,11 +8,18 @@ import { formatUptime } from '../utils/uptime.js';
     <div class="card bg-base-100 w-100 shadow-sm">
       <div class="card-body ">
         <div class="flex justify-between items-center">
-          <div>
-            <h2 class="card-title">{{ service().name }}</h2>
-            <p>
-              {{ service().source }}
-            </p>
+          <div class="flex justify-start items-center gap-4">
+            <div class="avatar">
+              <div class="mask mask-squircle w-15">
+                <img src="{{ service().source == 'pm2' ? 'pm2.webp' : 'docker.webp' }}" alt="{{ service().source }}" />
+              </div>
+            </div>
+            <div>
+              <h2 class="card-title">{{ service().name }}</h2>
+              <p>
+                {{ service().source }}
+              </p>
+            </div>
           </div>
           <div class="badge badge-soft badge-success">Up</div>
         </div>
@@ -53,7 +60,7 @@ export default class ServiceCard {
     return [
       { name: 'cpu', val: s.cpu.toString() || '0', unit: '%' },
       { name: 'memory', val: s.memory.toString() || '0', unit: 'Mo' },
-      { name: 'version', val: s?.version?.toString() || "N/A" || '', unit: '' },
+      { name: 'version', val: s?.version?.toString() || 'N/A' || '', unit: '' },
     ];
   });
 
