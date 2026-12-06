@@ -10,27 +10,35 @@ import DashboardService from '../services/dashboard-service';
         <div class="overflow-x-auto h-full flex flex-col justify-between">
           <div class="list-row w-full flex justify-between items-center">
             <div class="text-xs uppercase font-semibold opacity-60">OS</div>
-            <div>Ubuntu Server</div>
+            <div>{{ sysInfos()().os }}</div>
           </div>
 
           <div class="list-row w-full flex justify-between items-center">
             <div class="text-xs uppercase font-semibold opacity-60">CPU</div>
-            <div>Intel .... .....</div>
+            <div>{{ sysInfos()().cpu }}</div>
           </div>
 
           <div class="list-row w-full flex justify-between items-center">
             <div class="text-xs uppercase font-semibold opacity-60">RAM</div>
-            <div>Crucial .... .....</div>
+            <div>{{ sysInfos()().mem }}</div>
           </div>
 
           <div class="list-row w-full flex justify-between items-center">
-            <div class="text-xs uppercase font-semibold opacity-60">Disk</div>
-            <div>2TB SSD</div>
+            <div class="text-xs uppercase font-semibold opacity-60">Disks</div>
+            <div>
+              @for (disk of sysInfos()().disks; track disk.name) {
+                <div>{{ disk.name }}: {{ disk.capacity }}GB</div>
+              }
+            </div>
           </div>
 
           <div class="list-row w-full flex justify-between items-center">
             <div class="text-xs uppercase font-semibold opacity-60">IP</div>
-            <div>192.168.1.5</div>
+            <div>
+              @for (ip of sysInfos()().ips; track ip) {
+                <div>{{ ip }}</div>
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -40,5 +48,5 @@ import DashboardService from '../services/dashboard-service';
 })
 export default class Sysinfos {
   dashService = inject(DashboardService);
-  statsList = signal(this.dashService.statsList);
+  sysInfos = signal(this.dashService.systemInfos);
 }

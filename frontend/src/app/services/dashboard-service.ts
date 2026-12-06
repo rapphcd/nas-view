@@ -1,4 +1,13 @@
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+
+type SysInfo = {
+  os: string,
+  cpu: string,
+  mem: string,
+  disks: { name: string, capacity: string}[],
+  ips: string[]
+}
 
 export interface Service {
   name: string;
@@ -25,6 +34,15 @@ export default class DashboardService {
       .join(' '),
   );
   uptime = signal(200000);
+  httpClient = inject(HttpClient);
+
+  systemInfos = signal<SysInfo>({
+    os: "",
+    cpu: "",
+    mem: "",
+    disks: [],
+    ips: []
+  })
 
   constructor() {
     const inter = setInterval(() => {
@@ -38,6 +56,20 @@ export default class DashboardService {
 
       this.uptime.update((p) => p + 1);
     }, 1000);
+
+    this.httpClient.get('http://localhost:8080/name').subscribe({
+      next: (data) => this.nasName.set(data.toString()),
+      error: (err) => console.error(err),
+    });
+
+    this.httpClient.get('http://localhost:8080/system').subscribe({
+      next: (data) => {
+        this.systemInfos.set(data as SysInfo);
+
+        console.log(this.systemInfos());
+      },
+      error: (err) => console.error(err),
+    });
 
     inject(DestroyRef).onDestroy(() => clearInterval(inter));
   }

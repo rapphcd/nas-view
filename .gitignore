@@ -6,3 +6,7 @@
 
 /backend/node_modules
 /backend/.env
+
+.idea
+
+/backend/.DS_Store
