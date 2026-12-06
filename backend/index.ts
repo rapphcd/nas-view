@@ -14,6 +14,11 @@ app.get('/name', async (req: Request, res: Response) => {
   res.json(osInfo.hostname.split(".")[0]);
 });
 
+app.get('/uptime', async (req: Request, res: Response) => {
+  const time = await si.time();
+  res.json(time.uptime);
+});
+
 app.get('/system', async (req: Request, res: Response) => {
   const osInfo = await si.osInfo();
   const cpu = await si.cpu();
