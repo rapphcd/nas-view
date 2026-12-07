@@ -1,7 +1,7 @@
 import express, {type Express, type NextFunction, type Request, type Response} from 'express';
 import cors from "cors";
 import si from "systeminformation"
-import { getDockerServices, getPm2Services } from "./src/services.ts"
+import {getDockerServices, getPm2Services} from "./src/services.ts"
 import bcrypt from "bcrypt";
 import "dotenv/config"
 import session from "express-session";
@@ -31,7 +31,7 @@ app.use(cors({
 
 declare module 'express-session' {
     export interface SessionData {
-        username: string;
+        username: string | null;
     }
 }
 
@@ -108,28 +108,39 @@ app.get('/temp', isAuthenticated, async (req: Request, res: Response) => {
 });
 
 
-app.post("/login", async (req : Request, res: Response) => {
-    const { username, password } = req.body;
+app.post("/login", async (req: Request, res: Response) => {
+    const {username, password} = req.body;
 
-    if(!process.env.USERNAME || !process.env.PASSWORD) return res.status(401).json({ message: "Incomplete .env"});
+    if (!process.env.USERNAME || !process.env.PASSWORD) return res.status(401).json({message: "Incomplete .env"});
 
-    if(username != process.env.USERNAME) return res.status(401).json({ message: "Invalid credentials"});
+    if (username != process.env.USERNAME) return res.status(401).json({message: "Invalid credentials"});
 
     let passGood = await bcrypt.compare(password, process.env.PASSWORD)
 
-    if(!passGood) return res.status(401).json({ message: "Invalid credentials"})
+    if (!passGood) return res.status(401).json({message: "Invalid credentials"})
 
     req.session.regenerate(function (err) {
-        if (err) return res.status(500).json({ message: "Internal server error."})
+        if (err) return res.status(500).json({message: "Internal server error."})
 
         req.session.username = req.body.username;
 
         req.session.save(function (err) {
-            if (err) return res.status(500).json({ message: "Internal server error."})
-            res.status(200).send({ message: "Logged in" });
+            if (err) return res.status(500).json({message: "Internal server error."})
+            res.status(200).send({message: "Logged in"});
         });
     });
+})
 
+app.post("/logout", isAuthenticated, async (req: Request, res: Response) => {
+    req.session.username = null;
+    req.session.save(function (err) {
+        if (err) return res.status(500).json({message: "Internal server error."})
+
+        req.session.regenerate(function (err) {
+            if (err) return res.status(500).json({message: "Internal server error."})
+            res.redirect('/');
+        });
+    })
 })
 
 
