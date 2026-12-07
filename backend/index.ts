@@ -1,26 +1,56 @@
-import express, {type Express, type Request, type Response} from 'express';
+import express, {type Express, type NextFunction, type Request, type Response} from 'express';
 import cors from "cors";
 import si from "systeminformation"
 import { getDockerServices, getPm2Services } from "./src/services.ts"
+import bcrypt from "bcrypt";
+import "dotenv/config"
+import session from "express-session";
 
 const app: Express = express();
 
 app.use(express.json())
-app.use(cors({
-    origin: "http://localhost:4200"
+
+app.use(session({
+    secret: process.env.SESSION_SECRET || "secret",
+    resave: false,
+    saveUninitialized: true,
+    cookie: function (req) {
+        return {
+            path: "/",
+            httpOnly: true,
+            secure: req.secure || false,
+            maxAge: 60000,
+        };
+    },
 }))
 
-app.get('/name', async (req: Request, res: Response) => {
+app.use(cors({
+    origin: "http://localhost:4200",
+    credentials: true
+}))
+
+declare module 'express-session' {
+    export interface SessionData {
+        username: string;
+    }
+}
+
+function isAuthenticated(req: Request, res: Response, next: NextFunction) {
+    if (req.session.username) next();
+    else next('route');
+}
+
+app.get('/name', isAuthenticated, async (req: Request, res: Response) => {
     const osInfo = await si.osInfo();
     res.json(osInfo.hostname.split(".")[0]);
 });
 
-app.get('/uptime', async (req: Request, res: Response) => {
+app.get('/uptime', isAuthenticated, async (req: Request, res: Response) => {
     const time = await si.time();
     res.json(time.uptime);
 });
 
-app.get('/system', async (req: Request, res: Response) => {
+app.get('/system', isAuthenticated, async (req: Request, res: Response) => {
     const osInfo = await si.osInfo();
     const cpu = await si.cpu();
     const memory = await si.mem();
@@ -36,7 +66,7 @@ app.get('/system', async (req: Request, res: Response) => {
     });
 });
 
-app.get('/resources', async (req: Request, res: Response) => {
+app.get('/resources', isAuthenticated, async (req: Request, res: Response) => {
     const cpu = await si.currentLoad();
     const temp = await si.cpuTemperature();
     const memory = await si.mem();
@@ -66,16 +96,41 @@ app.get('/resources', async (req: Request, res: Response) => {
     ]);
 });
 
-app.get('/services', async (req: Request, res: Response) => {
+app.get('/services', isAuthenticated, async (req: Request, res: Response) => {
     const results = await Promise.allSettled([getPm2Services(), getDockerServices()]);
     const services = results.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
     res.json(services);
 });
 
-app.get('/temp', async (req: Request, res: Response) => {
+app.get('/temp', isAuthenticated, async (req: Request, res: Response) => {
     const temp = await si.cpuTemperature();
     res.json(temp.main || 0);
 });
+
+
+app.post("/login", async (req : Request, res: Response) => {
+    const { username, password } = req.body;
+
+    if(!process.env.USERNAME || !process.env.PASSWORD) return res.status(401).json({ message: "Incomplete .env"});
+
+    if(username != process.env.USERNAME) return res.status(401).json({ message: "Invalid credentials"});
+
+    let passGood = await bcrypt.compare(password, process.env.PASSWORD)
+
+    if(!passGood) return res.status(401).json({ message: "Invalid credentials"})
+
+    req.session.regenerate(function (err) {
+        if (err) return res.status(500).json({ message: "Internal server error."})
+
+        req.session.username = req.body.username;
+
+        req.session.save(function (err) {
+            if (err) return res.status(500).json({ message: "Internal server error."})
+            res.status(200).send({ message: "Logged in" });
+        });
+    });
+
+})
 
 
 app.listen(8080, () => {
