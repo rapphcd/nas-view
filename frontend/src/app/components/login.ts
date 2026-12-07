@@ -20,6 +20,11 @@ import {API_URL} from '../utils/environement';
         <input [formField]="loginForm.username" class="input" type="text" id="username" />
         <label for="password">Password</label>
         <input [formField]="loginForm.password" class="input" type="password" id="password" />
+
+        @if (errMessage() != " ") {
+          <p class="text-center text-error">{{ errMessage() }}</p>
+        }
+
         <button class="btn btn-primary">Test</button>
       </form>
 
@@ -35,6 +40,7 @@ export default class Login {
     username: '',
     password: '',
   });
+  errMessage = signal(" ")
 
   httpClient = inject(HttpClient);
 
@@ -58,7 +64,13 @@ export default class Login {
         next: (data) => {
           this.router.navigate(['/nasview']);
         },
-        error: (err) => console.error(err),
+        error: (err) => {
+          console.error(err);
+          this.errMessage.set(err.error.message)
+          setTimeout(() => {
+            this.errMessage.set(" ")
+          }, 5000)
+        },
       });
   };
 }
