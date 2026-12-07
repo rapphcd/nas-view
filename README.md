@@ -11,7 +11,7 @@ I built NAS-view to monitor my NAS from the local network. The Angular dashboard
 - Hostname, uptime, operating system, CPU model, total RAM, disk capacities, and IPv4 addresses.
 - Live CPU load, available memory, CPU temperature, and usage of the first filesystem returned by the host.
 - A zoomable CPU temperature chart. The dashboard requests temperature and resource readings every second.
-- Cards for running Docker containers showing CPU usage, memory, image version, and uptime.
+- Cards for running Docker containers and pm2 processes showing CPU usage, memory, image version, and uptime.
 - Light and dark themes.
 
 ## Installation
