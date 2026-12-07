@@ -109,7 +109,7 @@ export default class DashboardService {
         error: (err) => console.error(err),
       });
 
-      if(this.secondsAgo() == 20){
+      if(this.secondsAgo() == 10){
         this.httpClient.get(`${API_URL}/services`, { withCredentials: true }).subscribe({
           next: (data) => {
             this.servicesList.set(data as Service[]);
