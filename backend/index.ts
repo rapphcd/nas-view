@@ -6,6 +6,10 @@ import bcrypt from "bcrypt";
 import "dotenv/config"
 import session from "express-session";
 
+if (!process.env.SESSION_SECRET?.trim()) {
+    throw new Error('.env is incomplete.');
+}
+
 const app: Express = express();
 
 app.use(express.json())
@@ -13,13 +17,14 @@ app.use(express.json())
 app.use(session({
     secret: process.env.SESSION_SECRET || "secret",
     resave: false,
-    saveUninitialized: true,
+    saveUninitialized: false,
     cookie: function (req) {
         return {
             path: "/",
             httpOnly: true,
             secure: req.secure || false,
-            maxAge: parseInt(process.env.SESSION_DURATION || `${60000}`),
+            maxAge: parseInt(process.env.SESSION_DURATION || `${3600000}`),
+            sameSite: "lax"
         };
     },
 }))

@@ -14,18 +14,16 @@ type ServiceInfo = {
 const docker = new Docker({socketPath: "/var/run/docker.sock"});
 
 async function pm2List(): Promise<pm2.ProcessDescription[]> {
-    let pList: pm2.ProcessDescription[] = [];
-
-    pm2.connect((err) => {
-        if (err) return;
-        pm2.list((err, list) => {
-            pm2.disconnect();
+    return new Promise((resolve, reject) => {
+        pm2.connect((err) => {
             if (err) return;
-            pList = list;
+            pm2.list((err, list) => {
+                pm2.disconnect();
+                if (err) reject(err);
+                resolve(list)
+            });
         });
-    });
-
-    return pList
+    })
 }
 
 export async function getPm2Services(): Promise<ServiceInfo[]> {
