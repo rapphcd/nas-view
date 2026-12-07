@@ -6,6 +6,8 @@ import Services from './services';
 import Uptime from './uptime';
 import Sysinfos from './sysinfos';
 import Chart from './chart';
+import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'dashboard',
@@ -22,13 +24,31 @@ import Chart from './chart';
           <div>
             <div class="inline-grid *:[grid-area:1/1]">
               <div
-                class="status {{ nasStatus() ? 'status-success' : 'status-error' }} animate-ping"
+                class="status {{ nasStatus()() ? 'status-success' : 'status-error' }} animate-ping"
               ></div>
-              <div class="status {{ nasStatus() ? 'status-success' : 'status-error' }}"></div>
+              <div class="status {{ nasStatus()() ? 'status-success' : 'status-error' }}"></div>
             </div>
-            NAS is {{ nasStatus() ? 'up' : 'down' }}
+            NAS is {{ nasStatus()() ? 'up' : 'down' }}
           </div>
           <theme-switcher></theme-switcher>
+          <button class="btn btn-error" (click)="logout()">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-log-out preview-icon"
+            >
+              <path d="m16 17 5-5-5-5" />
+              <path d="M21 12H9" />
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            </svg>
+          </button>
           <div class="flex flex-col justify-center items-end font-bold">
             @for (date of date()().split(', '); track date) {
               <h2>{{ date }}</h2>
@@ -66,4 +86,18 @@ export default class Dashboard {
   nasStatus = signal(this.dashService.status);
   nasName = signal(this.dashService.nasName);
   date = signal(this.dashService.date);
+  httpClient = inject(HttpClient);
+  private router = inject(Router);
+
+  logout = () => {
+    this.httpClient.post('http://localhost:8080/logout', {}, { withCredentials: true }).subscribe({
+      next: (data) => {
+        this.router.navigate(['/login']);
+      },
+      error: (err) => {
+        console.error(err);
+        this.router.navigate(['/login']);
+      },
+    });
+  };
 }

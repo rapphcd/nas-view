@@ -1,5 +1,6 @@
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
 
 type SysInfo = {
   os: string,
@@ -70,7 +71,9 @@ export default class DashboardService {
 
   servicesList = signal<Service[]>([]);
 
-  tempHistory = signal<number[]>([0, 0, 0 ]);
+  tempHistory = signal<number[]>([0, 0, 0]);
+
+  private router = inject(Router);
 
   constructor() {
     const inter = setInterval(() => {
@@ -88,7 +91,13 @@ export default class DashboardService {
         next: (data) => {
           this.statsList.set(data as StatsList);
         },
-        error: (err) => console.error(err),
+        error: (err) => {
+          this.status.set(false);
+          if (err.status === 401) {
+            this.router.navigate(["/login"]);
+          }
+          console.error(err);
+        },
       });
 
       this.httpClient.get('http://localhost:8080/temp', { withCredentials: true }).subscribe({
@@ -97,8 +106,27 @@ export default class DashboardService {
         },
         error: (err) => console.error(err),
       });
-
     }, 1000);
+
+    this.httpClient.get('http://localhost:8080/resources', { withCredentials: true }).subscribe({
+      next: (data) => {
+        this.statsList.set(data as StatsList);
+      },
+      error: (err) => {
+        this.status.set(false);
+        if (err.status === 401) {
+          this.router.navigate(['/login']);
+        }
+        console.error(err);
+      },
+    });
+
+    this.httpClient.get('http://localhost:8080/temp', { withCredentials: true }).subscribe({
+      next: (data) => {
+        this.tempHistory.update((p) => [...p.slice(-61), data as number]);
+      },
+      error: (err) => console.error(err),
+    });
 
     this.httpClient.get('http://localhost:8080/name', { withCredentials: true }).subscribe({
       next: (data) => this.nasName.set(data.toString()),

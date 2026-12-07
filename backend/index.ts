@@ -19,7 +19,7 @@ app.use(session({
             path: "/",
             httpOnly: true,
             secure: req.secure || false,
-            maxAge: 60000,
+            maxAge: 600000,
         };
     },
 }))
@@ -37,7 +37,7 @@ declare module 'express-session' {
 
 function isAuthenticated(req: Request, res: Response, next: NextFunction) {
     if (req.session.username) next();
-    else next('route');
+    else return res.status(401).send({ onmessage: "Not authentified" });
 }
 
 app.get('/name', isAuthenticated, async (req: Request, res: Response) => {
@@ -138,7 +138,7 @@ app.post("/logout", isAuthenticated, async (req: Request, res: Response) => {
 
         req.session.regenerate(function (err) {
             if (err) return res.status(500).json({message: "Internal server error."})
-            res.redirect('/');
+            res.status(200).send({message: "Logged out"});
         });
     })
 })
