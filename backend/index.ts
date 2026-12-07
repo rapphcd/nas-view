@@ -19,13 +19,13 @@ app.use(session({
             path: "/",
             httpOnly: true,
             secure: req.secure || false,
-            maxAge: 600000,
+            maxAge: parseInt(process.env.SESSION_DURATION || `${60000}`),
         };
     },
 }))
 
 app.use(cors({
-    origin: "http://localhost:4200",
+    origin: process.env.CORS_ORIGIN || "http://localhost:4200",
     credentials: true
 }))
 
@@ -143,7 +143,6 @@ app.post("/logout", isAuthenticated, async (req: Request, res: Response) => {
     })
 })
 
-
-app.listen(8080, () => {
-    console.log(`Example app listening on port ${8080}`)
+app.listen(process.env.PORT || 8080, () => {
+    console.log(`Example app listening on port ${process.env.PORT || 8080}`)
 })
