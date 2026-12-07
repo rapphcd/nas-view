@@ -45,7 +45,7 @@ Use Node.js 24.15 or later in the 24.x line and npm. Run the backend on the mach
    USERNAME=nasadmin
    PASSWORD='paste-your-bcrypt-hash-here'
    SESSION_SECRET=paste-your-random-secret-here
-   SESSION_DURATION=60000
+   SESSION_DURATION=3600000
    CORS_ORIGIN=http://localhost:4200
    PORT=8080
    ```

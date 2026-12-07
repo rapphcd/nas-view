@@ -5,17 +5,26 @@ import {getDockerServices, getPm2Services} from "./src/services.ts"
 import bcrypt from "bcrypt";
 import "dotenv/config"
 import session from "express-session";
+import rateLimit from "express-rate-limit";
 
 if (!process.env.SESSION_SECRET?.trim()) {
     throw new Error('.env is incomplete.');
 }
+
+const useRateLimit = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 20,
+    standardHeaders: "draft-8",
+    legacyHeaders: false,
+    message: { error: "Too many login attempts. Please try again later." },
+});
 
 const app: Express = express();
 
 app.use(express.json())
 
 app.use(session({
-    secret: process.env.SESSION_SECRET || "secret",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: function (req) {
@@ -113,12 +122,13 @@ app.get('/temp', isAuthenticated, async (req: Request, res: Response) => {
 });
 
 
-app.post("/login", async (req: Request, res: Response) => {
-    const {username, password} = req.body;
+app.post("/login", useRateLimit, async (req: Request, res: Response) => {
+    const {username, password} = req.body ?? {};
 
-    if (!process.env.USERNAME || !process.env.PASSWORD) return res.status(401).json({message: "Incomplete .env"});
+    if (!process.env.USERNAME || !process.env.PASSWORD) return res.status(401).json({message: "Invalid credentials"});
+    if (!username || !password) return res.status(401).json({message: "Invalid credentials"});
 
-    if (username != process.env.USERNAME) return res.status(401).json({message: "Invalid credentials"});
+    if (username !== process.env.USERNAME) return res.status(401).json({message: "Invalid credentials"});
 
     let passGood = await bcrypt.compare(password, process.env.PASSWORD)
 
