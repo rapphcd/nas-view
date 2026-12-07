@@ -84,14 +84,14 @@ export default class DashboardService {
 
       this.uptime.update((p) => p + 1);
 
-      this.httpClient.get('http://localhost:8080/resources').subscribe({
+      this.httpClient.get('http://localhost:8080/resources', { withCredentials: true }).subscribe({
         next: (data) => {
           this.statsList.set(data as StatsList);
         },
         error: (err) => console.error(err),
       });
 
-      this.httpClient.get('http://localhost:8080/temp').subscribe({
+      this.httpClient.get('http://localhost:8080/temp', { withCredentials: true }).subscribe({
         next: (data) => {
           this.tempHistory.update((p) => [...p.slice(-61), data as number]);
         },
@@ -100,28 +100,28 @@ export default class DashboardService {
 
     }, 1000);
 
-    this.httpClient.get('http://localhost:8080/name').subscribe({
+    this.httpClient.get('http://localhost:8080/name', { withCredentials: true }).subscribe({
       next: (data) => this.nasName.set(data.toString()),
       error: (err) => console.error(err),
     });
 
-    this.httpClient.get('http://localhost:8080/system').subscribe({
+    this.httpClient.get('http://localhost:8080/system', { withCredentials: true }).subscribe({
       next: (data) => {
         this.systemInfos.set(data as SysInfo);
       },
       error: (err) => console.error(err),
     });
 
-    this.httpClient.get('http://localhost:8080/uptime').subscribe({
+    this.httpClient.get('http://localhost:8080/uptime', { withCredentials: true }).subscribe({
       next: (data) => {
         this.uptime.set(parseInt(data as string));
       },
       error: (err) => console.error(err),
     });
 
-    this.httpClient.get('http://localhost:8080/services').subscribe({
+    this.httpClient.get('http://localhost:8080/services', { withCredentials: true }).subscribe({
       next: (data) => {
-        this.servicesList.set(data as (Service[]));
+        this.servicesList.set(data as Service[]);
       },
       error: (err) => console.error(err),
     });
