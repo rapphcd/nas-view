@@ -70,7 +70,7 @@ import { Router } from '@angular/router';
         </div>
 
         <div class="flex flex-col gap-3">
-          <h2 class="card-title mb-1">Services</h2>
+          <h2 class="card-title mb-1">Services ({{ secondsAgo()() }} seconds ago)</h2>
 
           <services></services>
         </div>
@@ -86,6 +86,7 @@ export default class Dashboard {
   nasStatus = signal(this.dashService.status);
   nasName = signal(this.dashService.nasName);
   date = signal(this.dashService.date);
+  secondsAgo = signal(this.dashService.secondsAgo);
   httpClient = inject(HttpClient);
   private router = inject(Router);
 

@@ -10,7 +10,7 @@ type SysInfo = {
   ips: string[]
 }
 
-type StatsList = { name: string; value: number; subtext: string }[]
+type StatsList = { name: string; value: number | "N/A"; subtext: string }[];
 
 export interface Service {
   name: string;
@@ -27,6 +27,7 @@ export interface Service {
 })
 export default class DashboardService {
   status = signal(true);
+  secondsAgo = signal(0);
   nasName = signal('My NAS');
   date = signal(
     new Date()
@@ -49,22 +50,22 @@ export default class DashboardService {
   statsList = signal<StatsList>([
     {
       name: 'Memory',
-      value: 6,
+      value: "N/A",
       subtext: 'Gigabytes',
     },
     {
       name: 'CPU',
-      value: 67,
+      value: "N/A",
       subtext: '%',
     },
     {
       name: 'Temp',
-      value: 56,
+      value: "N/A",
       subtext: '°C',
     },
     {
       name: 'Storage',
-      value: 34,
+      value: "N/A",
       subtext: '%',
     },
   ]);
@@ -106,6 +107,18 @@ export default class DashboardService {
         },
         error: (err) => console.error(err),
       });
+
+      if(this.secondsAgo() == 20){
+        this.httpClient.get('http://localhost:8080/services', { withCredentials: true }).subscribe({
+          next: (data) => {
+            this.servicesList.set(data as Service[]);
+          },
+          error: (err) => console.error(err),
+        });
+        this.secondsAgo.set(0)
+      } else {
+        this.secondsAgo.update((p) => p+1);
+      }
     }, 1000);
 
     this.httpClient.get('http://localhost:8080/resources', { withCredentials: true }).subscribe({
