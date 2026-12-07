@@ -18,7 +18,6 @@ import Chart from './chart';
             NAS-view: <strong>{{ nasName()() }}</strong>
           </h1>
         </div>
-
         <div class="flex gap-5 items-center">
           <div>
             <div class="inline-grid *:[grid-area:1/1]">
