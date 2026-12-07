@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { form, FormField } from '@angular/forms/signals';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import {API_URL} from '../utils/environement';
 
 @Component({
   selector: 'login',
@@ -44,7 +45,7 @@ export default class Login {
 
     this.httpClient
       .post(
-        'http://localhost:8080/login',
+        `${API_URL}/login`,
         {
           username: this.loginForm.username().value(),
           password: this.loginForm.password().value(),

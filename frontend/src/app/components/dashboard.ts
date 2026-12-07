@@ -8,6 +8,7 @@ import Sysinfos from './sysinfos';
 import Chart from './chart';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { API_URL } from '../utils/environement';
 
 @Component({
   selector: 'dashboard',
@@ -91,7 +92,7 @@ export default class Dashboard {
   private router = inject(Router);
 
   logout = () => {
-    this.httpClient.post('http://localhost:8080/logout', {}, { withCredentials: true }).subscribe({
+    this.httpClient.post(`${API_URL}/logout`, {}, { withCredentials: true }).subscribe({
       next: (data) => {
         this.router.navigate(['/login']);
       },

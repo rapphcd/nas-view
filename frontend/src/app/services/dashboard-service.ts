@@ -1,6 +1,7 @@
 import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
+import { API_URL } from '../utils/environement';
 
 type SysInfo = {
   os: string,
@@ -88,7 +89,7 @@ export default class DashboardService {
 
       this.uptime.update((p) => p + 1);
 
-      this.httpClient.get('http://localhost:8080/resources', { withCredentials: true }).subscribe({
+      this.httpClient.get(`${API_URL}/resources`, { withCredentials: true }).subscribe({
         next: (data) => {
           this.statsList.set(data as StatsList);
         },
@@ -101,7 +102,7 @@ export default class DashboardService {
         },
       });
 
-      this.httpClient.get('http://localhost:8080/temp', { withCredentials: true }).subscribe({
+      this.httpClient.get(`${API_URL}/temp`, { withCredentials: true }).subscribe({
         next: (data) => {
           this.tempHistory.update((p) => [...p.slice(-61), data as number]);
         },
@@ -109,7 +110,7 @@ export default class DashboardService {
       });
 
       if(this.secondsAgo() == 20){
-        this.httpClient.get('http://localhost:8080/services', { withCredentials: true }).subscribe({
+        this.httpClient.get(`${API_URL}/services`, { withCredentials: true }).subscribe({
           next: (data) => {
             this.servicesList.set(data as Service[]);
           },
@@ -121,7 +122,7 @@ export default class DashboardService {
       }
     }, 1000);
 
-    this.httpClient.get('http://localhost:8080/resources', { withCredentials: true }).subscribe({
+    this.httpClient.get(`${API_URL}/resources`, { withCredentials: true }).subscribe({
       next: (data) => {
         this.statsList.set(data as StatsList);
       },
@@ -134,33 +135,33 @@ export default class DashboardService {
       },
     });
 
-    this.httpClient.get('http://localhost:8080/temp', { withCredentials: true }).subscribe({
+    this.httpClient.get(`${API_URL}/temp`, { withCredentials: true }).subscribe({
       next: (data) => {
         this.tempHistory.update((p) => [...p.slice(-61), data as number]);
       },
       error: (err) => console.error(err),
     });
 
-    this.httpClient.get('http://localhost:8080/name', { withCredentials: true }).subscribe({
+    this.httpClient.get(`${API_URL}/name`, { withCredentials: true }).subscribe({
       next: (data) => this.nasName.set(data.toString()),
       error: (err) => console.error(err),
     });
 
-    this.httpClient.get('http://localhost:8080/system', { withCredentials: true }).subscribe({
+    this.httpClient.get(`${API_URL}/system`, { withCredentials: true }).subscribe({
       next: (data) => {
         this.systemInfos.set(data as SysInfo);
       },
       error: (err) => console.error(err),
     });
 
-    this.httpClient.get('http://localhost:8080/uptime', { withCredentials: true }).subscribe({
+    this.httpClient.get(`${API_URL}/uptime`, { withCredentials: true }).subscribe({
       next: (data) => {
         this.uptime.set(parseInt(data as string));
       },
       error: (err) => console.error(err),
     });
 
-    this.httpClient.get('http://localhost:8080/services', { withCredentials: true }).subscribe({
+    this.httpClient.get(`${API_URL}/services`, { withCredentials: true }).subscribe({
       next: (data) => {
         this.servicesList.set(data as Service[]);
       },
