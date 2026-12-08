@@ -1,3 +1,6 @@
+
+<img src="logo.png" alt="NAS-view logo" height="150px" align="right">
+
 # NAS-view
 
 See how your NAS is doing from a single dashboard.
